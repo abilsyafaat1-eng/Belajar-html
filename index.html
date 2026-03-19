@@ -10,6 +10,45 @@
     margin: 0;
     height: 100%;
   }
+  
+  .bintang {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: white;
+  border-radius: 50%;
+  animation: jatuh 3s linear infinite;
+}
+
+@keyframes jatuh {
+  from {
+    transform: translateY(-10px);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(600px);
+    opacity: 0;
+  }
+}
+  
+  button {
+  position: absolute;
+  top: 400px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 25px;
+  border: none;
+  border-radius: 20px;
+  background: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: gold;
+  transform: translateX(-50%) scale(1.1);
+}
 
   body {
   margin: 0;
@@ -29,6 +68,13 @@
   left: 50%;
   width: 170px;
   transform: translateX(-50%);
+  animation: goyang 2s ease-in-out infinite;
+}
+
+@keyframes goyang {
+  0% { transform: translateX(-50%) rotate(-5deg); }
+  50% { transform: translateX(-50%) rotate(5deg); }
+  100% { transform: translateX(-50%) rotate(-5deg); }
 }
 
 .ucapan {
@@ -98,7 +144,7 @@ h4 {
 
 </style>
 </head>
-<body>
+<body onclick="playSound()">
 
 <div class="ucapan">
   <h1>Selamat Idulfitri</h1>
@@ -108,7 +154,31 @@ h4 {
   <h2>Ikan Hiu Menggber Geber</h2>
   <h3>Boleh Lah Bagi THR</h3>
   <h4>Untuk Sifa BY Abil</h4>
+    <button onclick="alert('THR ditolak!')">Minta THR</button>
 <img src="ketupat.png">
+<audio id="sound" src="takbiran.mp3"></audio>
+
+<div class="bintang" style="left:10%"></div>
+<div class="bintang" style="left:30%"></div>
+<div class="bintang" style="left:70%"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+const sound = document.getElementById("sound");
+
+setInterval(() => {
+  confetti({
+    particleCount: 50,
+    spread: 70,
+    origin: { y: 0.6 }
+  });
+
+  sound.currentTime = 0;
+  sound.play();
+
+}, 2000);
+</script>
 
 
 </body>
